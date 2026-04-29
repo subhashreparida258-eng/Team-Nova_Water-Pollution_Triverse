@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Pollution Detection System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f9ff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #0077b6;
+            color: white;
+            padding: 20px;
+        }
+
+        section {
+            margin: 30px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background-color: #0096c7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #023e8a;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #e0f7fa;
+            display: inline-block;
+            min-width: 300px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 10px;
+            background-color: #caf0f8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌊 Water Pollution Detection System</h1>
+    <p>Using Satellite Imagery & AI Monitoring</p>
+</header>
+
+<section>
+    <h2>How it works</h2>
+    <p>
+        This system analyzes satellite images of rivers and compares them with historical data
+        to detect pollution changes. If pollution is detected, alerts are sent to nearby communities.
+    </p>
+</section>
+
+<section>
+    <h2>Run Pollution Scan</h2>
+
+    <form action="/scan" method="GET">
+        <button type="submit">Start Scan</button>
+    </form>
+
+    {% if results %}
+    <div class="result-box">
+        <h3>Scan Results:</h3>
+        <ul>
+            {% for r in results %}
+                <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</section>
+
+<footer>
+    <p>Project: Team Nova 🚀</p>
+</footer>
+<div id="results-display">
+    </div>
+    <div id="image-container">
+    <h3>Satellite View:</h3>
+    <img id="satellite-img" src="https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/78.4867,17.3850,15,0/600x400?access_token=YOUR_MAPBOX_TOKEN" alt="Satellite View">
+</div>
+<img id="satellite-img" src="https://mt1.google.com/vt/lyrs=s&x=1325&y=3143&z=13" width="600" alt="Satellite View">
+<div class="comparison-container">
+    <div class="view-box">
+        <h3>Before (Historical)</h3>
+        <img id="before-img" src="/static/placeholder_before.jpg" width="300">
+    </div>
+    <div class="view-box">
+        <h3>After (Current)</h3>
+        <img id="after-img" src="/static/placeholder_after.jpg" width="300">
+    </div>
+</div>
+
+<div id="risk-assessment">
+    <h3>Risk Analysis: <span id="risk-text">None</span></h3>
+    <p>Alert Sent To: <span id="auth-text">N/A</span></p>
+</div>
+</body>
+</html>
+
